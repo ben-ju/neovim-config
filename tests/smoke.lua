@@ -3,8 +3,9 @@ local function check()
   assert(vim.g.colors_name == "catppuccin-latte" and vim.o.background == "light")
   assert(vim.o.showtabline == 0)
   assert(vim.o.laststatus == 3)
-  assert(vim.diagnostic.config().virtual_text.current_line == false)
-  assert(vim.diagnostic.config().virtual_text.severity.min == vim.diagnostic.severity.WARN)
+  assert(vim.wo.wrap and vim.wo.linebreak and vim.wo.breakindent)
+  assert(vim.diagnostic.config().virtual_text == false)
+  assert(vim.diagnostic.config().virtual_lines == false)
   assert(vim.fn.exists(":Format") == 2)
   assert(vim.fn.exists(":FormatToggle") == 2)
   assert(vim.fn.exists(":ToolsInstall") == 2)
@@ -42,6 +43,7 @@ local function check()
     "<leader>fb",
     "<leader>fh",
     "<leader>fr",
+    "<leader>fp",
     "<leader>fs",
     "<leader>f/",
     "<leader>bd",
@@ -54,6 +56,7 @@ local function check()
     "<leader>uf",
     "<leader>uh",
     "<leader>cd",
+    "<leader>cy",
     "<leader>sd",
     "<leader>se",
     "<leader>so",

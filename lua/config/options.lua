@@ -8,7 +8,9 @@ opt.number = true
 opt.relativenumber = true
 opt.signcolumn = "yes"
 opt.cursorline = true
-opt.wrap = false
+opt.wrap = true
+opt.linebreak = true
+opt.breakindent = true
 opt.scrolloff = 5
 opt.sidescrolloff = 5
 opt.expandtab = true
@@ -33,12 +35,15 @@ opt.clipboard = vim.env.SSH_CONNECTION and "" or "unnamedplus"
 opt.fillchars = { eob = " " }
 
 vim.diagnostic.config({
-  virtual_text = { current_line = false, severity = { min = vim.diagnostic.severity.WARN } },
+  virtual_text = false,
+  virtual_lines = false,
   underline = true,
   severity_sort = true,
   update_in_insert = false,
-  float = { source = true },
+  float = { source = true, scope = "line", wrap = true },
   signs = { text = { "E", "W", "I", "H" } },
 })
+
+require("config.diagnostics")
 
 vim.filetype.add({ pattern = { [".*%.blade%.php"] = "blade" } })

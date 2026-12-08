@@ -137,12 +137,15 @@ Le préfixe est **Espace** (`<leader>`). En mode normal, appuyer dessus et patie
 
 Tous ces raccourcis s'utilisent en mode normal (`Échap` pour quitter l'insertion).
 
+Les longues lignes de code passent visuellement à la ligne en conservant leur indentation et en privilégiant les coupures entre les mots. Aucun retour à la ligne n'est ajouté au fichier. `gj` / `gk` permettent de descendre / monter d'une ligne affichée.
+
 | Raccourci | Action |
 |---|---|
 | `Espace ff` | Chercher un fichier |
 | `Espace fg` | Chercher du texte dans le projet |
 | `Espace f/` | Chercher une ligne du fichier courant |
 | `Espace fr` | Fichiers récents |
+| `Espace fp` | Copier le chemin absolu du fichier courant |
 | `Espace fs` | Chercher une fonction par son nom dans le fichier courant |
 | `Espace fb` | Buffers ouverts |
 | `Espace fh` | Chercher dans l'aide |
@@ -204,6 +207,7 @@ Le presse-papiers système est utilisé hors SSH si un fournisseur est disponibl
 | `Espace uf` | Activer/désactiver le formatage automatique |
 | `Espace uh` | Afficher/masquer les noms de paramètres et les types indiqués dans le fichier courant |
 | `Espace cd`, `Espace sd` | Diagnostic sous le curseur, liste des diagnostics |
+| `Espace cy` | Copier les messages complets des erreurs et avertissements de la ligne |
 | `Espace se` | Chercher une erreur ou un avertissement dans le fichier courant |
 | `[d` / `]d` | Erreur ou avertissement précédent / suivant dans le fichier courant |
 | `:copen`, `[q` / `]q`, `:cclose` | Ouvrir la liste quickfix, résultat précédent / suivant, fermer la liste |
@@ -244,7 +248,11 @@ Pour ajouter tes propres snippets, créer `snippets/<filetype>.json` dans le dos
 
 La suggestion sélectionnée affiche automatiquement sa documentation. Les paramètres et le type de retour sont affichés si le serveur les fournit ; une déclaration sans commentaire peut n’avoir qu’une signature.
 
-Les annotations en ligne sont activées par défaut quand le serveur de langage les fournit. Par exemple, sur `resize(800, 600)`, les noms `width:` et `height:` peuvent apparaître devant les arguments sans modifier le fichier. En JavaScript et TypeScript, les noms de paramètres sont limités aux arguments littéraux ; les types déduits des variables et des retours sont également demandés. Les erreurs et avertissements restent visibles en fin de ligne, même lorsque le curseur est ailleurs. Leur mise à jour s'effectue à la sortie du mode insertion.
+Les annotations en ligne sont activées par défaut quand le serveur de langage les fournit. Par exemple, sur `resize(800, 600)`, les noms `width:` et `height:` peuvent apparaître devant les arguments sans modifier le fichier. En JavaScript et TypeScript, les noms de paramètres sont limités aux arguments littéraux ; les types déduits des variables et des retours sont également demandés.
+
+Les erreurs et avertissements sont affichés sous les lignes de code, sur toute la largeur de la fenêtre, avec retour automatique à la ligne pour les messages longs et les fenêtres étroites. Ils restent visibles sur la ligne du curseur, ailleurs dans le fichier et en mode insertion. Le rendu s'adapte au redimensionnement et à la division des fenêtres, sans modifier le fichier. Les nouveaux diagnostics sont reçus à la sortie du mode insertion. Le panneau de droite conserve seulement ses compteurs.
+
+`Espace cy` copie les messages complets de la ligne du curseur, sans les couper ni modifier leurs retours à la ligne ; si plusieurs diagnostics sont présents, ils sont séparés par une ligne vide. Pour examiner un très long message, `Espace cd` ouvre les détails, puis une seconde pression entre dans la fenêtre : défiler avec `j/k`, sélectionner/copier normalement et fermer avec `q`. `Espace fp` copie le chemin absolu du fichier, y compris depuis le panneau des fonctions. Ces copies utilisent le presse-papiers système lorsqu'un fournisseur est disponible ; sinon elles restent dans le registre Vim, avec un message explicite.
 
 ## Maintenance
 
@@ -271,6 +279,7 @@ Avec le parseur C installé, vérifier aussi le panneau des fonctions et les sau
 ```bash
 nvim --headless "+luafile tests/outline.lua"
 nvim --headless "+luafile tests/diagnostics.lua"
+nvim -n -i NONE --headless "+luafile tests/messages.lua"
 ```
 
 Ce contrôle ne remplace pas un test des serveurs dans un vrai projet, ni une validation native sous Windows.
